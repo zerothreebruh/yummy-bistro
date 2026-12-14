@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vizito — Yummy Bistro | Tiranë</title>
+  <meta name="description" content="Rruga Muhamet Gjallosha, përballë Inxhinierisë, Tiranë. Orari 08:00–22:30, çdo ditë. Telefon, WhatsApp dhe Google Maps." />
+  <meta name="theme-color" content="#6B2737" />
+  <link rel="canonical" href="https://yummybistrotirane.com/visit" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:site_name" content="Yummy Bistro" />
+  <meta property="og:title" content="Vizito — Yummy Bistro | Tiranë" />
+  <meta property="og:description" content="Rruga Muhamet Gjallosha, përballë Inxhinierisë, Tiranë. Orari 08:00–22:30, çdo ditë. Telefon, WhatsApp dhe Google Maps." />
+  <meta property="og:url" content="https://yummybistrotirane.com/visit" />
+  <meta property="og:locale" content="sq_AL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://yummybistrotirane.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yummy Bistro — Kuzhinë Evropiane | Tiranë" />
+  <meta name="twitter:description" content="Mëngjes, drekë biznesi dhe darkë në Rruga Muhamet Gjallosha, Tiranë." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Yummy Bistro",
+    "url": "https://yummybistrotirane.com/",
+    "servesCuisine": ["European", "Italian", "Mediterranean"],
+    "priceRange": "90–2150 ALL",
+    "telephone": "+355 68 488 8093",
+    "email": "yummybistro@yummybistrotirane.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rruga Muhamet Gjallosha, përballë Inxhinierisë",
+      "addressLocality": "Tiranë",
+      "addressCountry": "AL"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "22:30" }
+    ],
+    "hasMenu": {"@type":"Menu","name":"Menuja e Yummy Bistro","url":"https://yummybistrotirane.com/menu.jsonld"},
+    "acceptsReservations": "https://yummybistrotirane.com/#reservation"
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontSize: {
+        'display-l': ['64px', { lineHeight: '66px', letterSpacing: '-0.6px' }],
+        'display-s': ['42px', { lineHeight: '46px', letterSpacing: '-0.4px' }],
+        'display-m': ['50px', { lineHeight: '54px', letterSpacing: '-0.4px' }],
+        'headline-l': ['34px', { lineHeight: '40px' }],
+        'headline-m': ['28px', { lineHeight: '36px' }],
+        'headline-s': ['24px', { lineHeight: '32px' }],
+        'title-l': ['22px', { lineHeight: '28px' }],
+        'title-m': ['16px', { lineHeight: '24px', letterSpacing: '0.15px' }],
+        'title-s': ['14px', { lineHeight: '20px', letterSpacing: '0.1px' }],
+        'body-l': ['16px', { lineHeight: '24px', letterSpacing: '0.5px' }],
+        'body-m': ['14px', { lineHeight: '20px', letterSpacing: '0.25px' }],
+        'body-s': ['12px', { lineHeight: '16px', letterSpacing: '0.4px' }],
+        'label-l': ['14px', { lineHeight: '20px', letterSpacing: '0.1px' }],
+        'label-m': ['12px', { lineHeight: '16px', letterSpacing: '0.5px' }],
+        'label-s': ['11px', { lineHeight: '16px', letterSpacing: '0.5px' }],
+      },
+      borderRadius: { 'r-btn': '8px', 'r-card': '12px', 'r-panel': '16px', 'r-hero': '28px' }, colors: { cream: { DEFAULT: '#F6F1E7', dark: '#EDE5D5', card: '#FAF7F1' }, bordeaux: { DEFAULT: '#6B2737', dark: '#521C29', light: '#873448' }, olive: { DEFAULT: '#3D4F3D', dark: '#2D3B2D', light: '#526952' }, charcoal: { DEFAULT: '#2C2623', muted: '#5E554F' }, gold: '#B88B4A' }, fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['"Archivo"', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <style>
+    body { background-color: #F6F1E7; color: #2C2623; font-family: 'Archivo', sans-serif; overflow-x: hidden; }
+    /* Dynamic menu photos (R2 uploads at /images/menu/...) cannot be graded at
+       build time, so they take the brand look through this filter. Photos already
+       graded by scripts/style-photos.mjs are never filtered twice. */
+    .photo-brand { filter: saturate(1.06) contrast(1.05) brightness(1.02) sepia(.10) hue-rotate(-4deg); }
+    .tabular-price { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EDE5D5; }
+    ::-webkit-scrollbar-thumb { background: rgba(107, 39, 55, 0.35); border-radius: 9999px; }
+    .editorial-border { border-color: rgba(107, 39, 55, 0.2); }
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #6B2737; outline-offset: 2px; border-radius: 6px }
+    html input::placeholder, html textarea::placeholder, input::placeholder, textarea::placeholder { color: #6B615A !important; opacity: 1 !important }
+    .skip-link{position:absolute;left:-9999px;top:0;z-index:100}.skip-link:focus{left:12px;top:12px;background:#6B2737;color:#F6F1E7;padding:.625rem 1rem;border-radius:8px;font-weight:700;font-size:14px;box-shadow:0 8px 24px -8px rgba(44,38,35,.5)}
+    .card-shadow { box-shadow: 0 10px 30px -10px rgba(44, 38, 35, 0.08); }
+  
+    /* motion — "set on the table": paper is placed, settles, aligns */
+    :root { --ease-out-soft: cubic-bezier(.16, 1, .3, 1); }
+    @keyframes printed { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+    @keyframes stamped { from { opacity: 0; transform: scale(.86) } to { opacity: 1; transform: scale(1) } }
+    @keyframes badge-pop { 0%, 100% { transform: scale(1) } 40% { transform: scale(1.16) } }
+    @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+/* motion layer — feedback and continuity; the ticket stays the only authored sequence */
+    :root { --ease-out-soft: cubic-bezier(.16, 1, .3, 1); --dur-tap: 120ms; --dur-state: 220ms; --dur-settle: 320ms; }
+
+    /* press: the smallest acknowledgment a control can give */
+    button:active:not(:disabled) { transform: scale(.97); }
+
+    /* the card holds still; the photograph inside it answers the pointer */
+    .dish-card { transition: border-color var(--dur-state) ease, box-shadow var(--dur-state) ease; }
+    .dish-card .dish-media img { transition: transform var(--dur-settle) var(--ease-out-soft); }
+    .dish-card:hover { box-shadow: 0 10px 28px rgba(44, 38, 35, .10); }
+    .dish-card:hover .dish-media img { transform: scale(1.035); }
+
+    /* the list changed: cards settle, capped so the last card never lags */
+    @keyframes settle-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .grid-settling > * { animation: settle-in var(--dur-settle) var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 18ms); }
+
+    /* acknowledgment: something landed on the tray */
+    @keyframes tap-in { 0% { transform: scale(.94) } 60% { transform: scale(1.04) } 100% { transform: scale(1) } }
+    .just-added { animation: tap-in 240ms var(--ease-out-soft); }
+
+    /* an invalid submit refuses with a nudge, not a bounce */
+    @keyframes nudge { 0%, 100% { transform: translateX(0) } 25% { transform: translateX(-3px) } 75% { transform: translateX(3px) } }
+    .field-nudge { animation: nudge 160ms ease-in-out; }
+
+    /* open now: a quiet pulse, slow enough to read as "alive", not as an alarm */
+    @keyframes status-pulse { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+    [data-open-dot].is-open { animation: status-pulse 2400ms ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dish-card, .dish-card .dish-media img { transition: none !important; }
+      .dish-card:hover .dish-media img { transform: none; }
+      .grid-settling > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .just-added, .field-nudge, [data-open-dot].is-open { animation: none !important; }
+      button:active:not(:disabled) { transform: none; }
+    }
+
+    .field-error { margin-top: 6px; font-size: 12.5px; line-height: 16px; color: #8B2A2A }
+    #about, #reservation, #location, #today { scroll-margin-top: 96px }
+    .modal-panel.play .anim-line { animation: printed .3s var(--ease-out-soft) both; animation-delay: calc(90ms + var(--i, 0) * 50ms) }
+    .modal-panel.play .anim-stamp { animation: stamped .42s var(--ease-out-soft) both; animation-delay: .38s }
+    .badge-pop { animation: badge-pop .34s var(--ease-out-soft) }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important }
+      .modal-panel.play .anim-line, .modal-panel.play .anim-stamp { animation: none !important; opacity: 1 !important; transform: none !important }
+      .badge-pop { animation: none }
+      *, *::before, *::after { transition-duration: .08s !important }
+    }
+  
+    /* type — measure and wrapping */
+    h1, h2, h3, .modal-panel h3 { text-wrap: balance }
+    p { text-wrap: pretty }
+    .measure { max-width: 58ch }
+  
+    /* Type scale: one place, so the hierarchy survives without utility classes */
+    h1, h2, h3 { text-wrap: balance; }
+    h1 { font-size: clamp(2.25rem, 1rem + 3.2vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; }
+    h3 { font-size: 1.25rem; line-height: 1.3; }
+</style>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+</head>
+<body class="antialiased selection:bg-bordeaux selection:text-cream">
+  <a href="#main" class="skip-link" data-i18n="skip_to_content">Kalo te përmbajtja</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[70] focus:rounded-r-btn focus:bg-cream focus:px-4 focus:py-2 focus:font-bold focus:text-bordeaux">Kalo në përmbajtje</a>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-24 right-5 z-[60] transform translate-x-[130%] transition-[transform,opacity] duration-300 bg-charcoal text-cream border border-gold/60 px-5 py-3.5 rounded-r-card shadow-2xl flex items-center gap-3 max-w-sm">
+    <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span><span id="toast-message" class="text-body-m font-medium"></span>
+  </div>
+
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b editorial-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group rounded-r-btn focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bordeaux">
+        <div class="w-14 h-14 rounded-r-card bg-bordeaux border-2 border-gold flex items-center justify-center shadow-sm"><span class="font-serif text-headline-s font-bold text-cream tracking-tighter">YB</span></div>
+        <div class="hidden sm:flex flex-col"><span class="font-serif text-headline-s font-bold text-bordeaux tracking-wide leading-none">YUMMY</span><span class="text-label-m font-bold tracking-[0.14em] text-olive mt-1">BISTRO</span></div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-body-m font-semibold text-charcoal">
+        <a href="/menu" class="transition-colors hover:text-bordeaux " data-i18n="nav_menu">Menu</a>
+        <a href="/about" class="transition-colors hover:text-bordeaux " data-i18n="nav_about">Rreth Nesh</a>
+        <a href="/reserve" class="transition-colors hover:text-bordeaux " data-i18n="nav_reserve">Rezervo Tavolinë</a>
+        <a href="/visit" class="transition-colors hover:text-bordeaux text-bordeaux font-bold" data-i18n="nav_visit" aria-current="page">Vizito</a>
+      </nav>
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="inline-flex items-center bg-cream-dark p-1 rounded-full border editorial-border" role="group">
+          <button id="lang-sq" type="button" onclick="setLanguage('sq')" aria-pressed="true" class="min-h-11 px-3 py-1 rounded-full text-label-m font-bold transition-colors bg-bordeaux text-cream shadow-sm cursor-pointer">SQ</button>
+          <button id="lang-en" type="button" onclick="setLanguage('en')" aria-pressed="false" class="min-h-11 px-3 py-1 rounded-full text-label-m font-bold transition-colors text-charcoal-muted hover:text-charcoal cursor-pointer">EN</button>
+        </div>
+        <button type="button" onclick="toggleOrderDrawer(true)" class="relative inline-flex items-center gap-2 bg-olive hover:bg-olive-dark text-cream px-3.5 sm:px-4 py-2.5 rounded-full text-label-m sm:text-body-m font-semibold transition-colors shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+          <span class="hidden sm:inline whitespace-nowrap" data-i18n="nav_tray">Porosia Ime</span>
+          <span id="tray-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-bordeaux text-cream text-label-s font-bold tabular-price">0</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-controls="mobile-nav" aria-expanded="false" aria-label="Hap menunë" class="lg:hidden min-h-11 min-w-11 p-2.5 rounded-r-btn border editorial-border text-bordeaux hover:bg-cream-dark cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="hidden lg:hidden border-t editorial-border bg-cream px-4 py-4 space-y-1">
+      <a href="/" onclick="toggleMobileMenu()" class="block py-2 text-body-l font-semibold text-charcoal" data-i18n="nav_home">Kryefaqja</a>
+      <a href="/menu" onclick="toggleMobileMenu()" class="block py-2 text-body-l font-semibold text-charcoal" data-i18n="nav_menu">Menu</a>
+      <a href="/about" onclick="toggleMobileMenu()" class="block py-2 text-body-l font-semibold text-charcoal" data-i18n="nav_about">Rreth Nesh</a>
+      <a href="/reserve" onclick="toggleMobileMenu()" class="block py-2 text-body-l font-semibold text-charcoal" data-i18n="nav_reserve">Rezervo Tavolinë</a>
+      <a href="/visit" onclick="toggleMobileMenu()" class="block py-2 text-body-l font-semibold text-bordeaux font-bold" data-i18n="nav_visit" aria-current="page">Vizito</a>
+      <button type="button" onclick="toggleMobileMenu(false); toggleOrderDrawer(true)" class="block w-full text-left py-2 text-body-l font-semibold text-charcoal cursor-pointer" data-i18n="nav_tray">Porosia Ime</button>
+      <a href="tel:+355684888093" class="block py-2 text-body-l font-semibold text-bordeaux">+355 68 488 8093</a>
+    </div>
+  </header>  <main id="main">
+
+  <section class="py-16 sm:py-24 border-b editorial-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h1 class="font-serif text-display-s sm:text-display-m font-bold text-bordeaux leading-[1.05]" data-i18n="visit_title">Rruga Muhamet Gjallosha, përballë Inxhinierisë.</h1>
+        <p class="measure mt-5 text-body-l text-charcoal-muted leading-relaxed" data-i18n="visit_intro">Në zemër të Tiranës, dy ambiente: salla business-casual dhe veranda. E hapur çdo ditë, nga mëngjesi në darkë.</p>
+        <p class="mt-4 inline-flex items-center gap-2 text-label-m font-semibold text-charcoal"><span data-open-dot class="inline-block h-2 w-2 rounded-full bg-bordeaux"></span><span data-open-state data-i18n="state_open">Hapur tani · deri 22:30</span></p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div>
+          <h2 class="text-label-m font-bold text-olive block mb-3" data-i18n="visit_addr_t">Adresa</h2>
+          <p class="text-body-m text-charcoal-muted leading-relaxed">Rruga Muhamet Gjallosha,<br>përballë Inxhinierisë,<br>1001 Tiranë</p>
+          <a href="https://maps.app.goo.gl/LGUa7cYXhrW43Kvz5" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-label-m font-bold text-bordeaux hover:underline" data-i18n="footer_maps_btn">Hap në Google Maps ↗</a>
+        </div>
+        <div>
+          <h2 class="text-label-m font-bold text-olive block mb-3" data-i18n="visit_hours_t">Orari</h2>
+          <p class="text-body-m font-bold tabular-price text-charcoal">08:00 – 22:30</p>
+          <p class="text-body-m text-charcoal-muted" data-i18n="hours_every_day">Çdo ditë</p>
+          <p class="text-label-m text-charcoal-muted mt-3" data-i18n="visit_hours_note">Mëngjes 08:00–11:30 · Drekë 12:00–16:30 · Darkë 17:00–22:30</p>
+        </div>
+        <div>
+          <h2 class="text-label-m font-bold text-olive block mb-3" data-i18n="visit_contact_t">Kontakt</h2>
+          <p class="text-body-m"><a href="tel:+355684888093" class="font-bold text-bordeaux hover:underline">+355 68 488 8093</a></p>
+          <p class="text-body-m mt-1"><a href="https://wa.me/355684888093" target="_blank" rel="noopener" class="text-charcoal-muted hover:underline">WhatsApp</a></p>
+          <p class="text-body-m mt-1 break-words"><a href="mailto:yummybistro@yummybistrotirane.com" class="text-charcoal-muted hover:underline">yummybistro@yummybistrotirane.com</a></p>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="p-6 rounded-r-card bg-cream-card border editorial-border"><h3 class="font-serif text-title-l font-bold text-bordeaux" data-i18n="about_salla_t">Salla Business-Casual</h3><p class="text-body-m text-charcoal-muted mt-2" data-i18n="about_salla_d">Ambienti kryesor, i qetë, për takime pune dhe drekë të shpejtë mes 12:00 dhe 16:30.</p></div>
+        <div class="p-6 rounded-r-card bg-cream-card border editorial-border"><h3 class="font-serif text-title-l font-bold text-bordeaux" data-i18n="about_veranda_t">Veranda</h3><p class="text-body-m text-charcoal-muted mt-2" data-i18n="about_veranda_d">Ambienti i jashtëm, për mëngjes dhe darkë në ajër të hapur.</p></div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-3">
+        <a href="/reserve" class="inline-flex items-center justify-center gap-2 bg-bordeaux hover:bg-bordeaux-dark text-cream px-7 py-3.5 rounded-r-btn text-body-m font-bold transition-colors shadow-lg shadow-bordeaux/20" data-i18n="page_cta_reserve">Rezervo tavolinë</a>
+        <a href="/menu" class="inline-flex items-center justify-center gap-2 border-2 editorial-border text-bordeaux hover:bg-cream-dark px-7 py-3.5 rounded-r-btn text-body-m font-bold transition-colors" data-i18n="page_cta_menu">Shiko menunë</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer id="location" class="bg-charcoal text-cream pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-r-card bg-bordeaux border-2 border-gold flex items-center justify-center"><span class="font-serif text-title-l font-bold text-cream tracking-tighter">YB</span></div><div><div class="font-serif text-headline-s font-bold tracking-wide text-cream">YUMMY BISTRO</div><div class="text-label-m text-gold font-semibold">European Cuisine • Tirana</div></div></div>
+          <p class="text-body-m text-cream/75 leading-relaxed max-w-md" data-i18n="footer_desc">Kuzhinë evropiane e freskët për mëngjes, drekë biznesi dhe darkë në Tiranë. E përgatitur me kujdes artizanal çdo ditë.</p>
+        </div>
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="text-body-s font-bold text-gold" data-i18n="footer_loc_title">Vendndodhja & Kontakti</h3>
+          <p class="text-body-m text-cream/85 leading-relaxed whitespace-pre-line" data-i18n="footer_address">Rruga Muhamet Gjallosha, përballë Inxhinierisë
+1001 Tiranë, Shqipëri</p>
+          <p class="text-body-m text-cream/85 tabular-price">Tel / WhatsApp: <a href="tel:+355684888093" class="hover:text-gold">+355 68 488 8093</a></p>
+          <p class="text-body-m text-cream/85">Email: <a href="mailto:yummybistro@yummybistrotirane.com" class="hover:text-gold">yummybistro@yummybistrotirane.com</a></p>
+          <div class="pt-2"><a href="https://maps.app.goo.gl/LGUa7cYXhrW43Kvz5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-label-m font-bold text-gold hover:underline" data-i18n="footer_maps_btn">Hap në Google Maps ↗</a></div>
+        </div>
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="text-body-s font-bold text-gold" data-i18n="footer_hours_title">Orari Ditor</h3>
+          <p class="text-body-m text-cream/85 tabular-price" data-i18n="footer_hours_text">E Hënë – E Diel: 08:00 – 22:30</p>
+          <h3 class="mt-6 text-body-s font-bold text-gold" data-i18n="footer_pages_title">Faqet</h3>
+            <div class="pt-3 flex flex-col space-y-2 text-body-m text-cream/75">
+            <a href="/menu" class="hover:text-gold transition-colors" data-i18n="nav_menu">Menu</a>
+            <a href="/about" class="hover:text-gold transition-colors" data-i18n="nav_about">Rreth Nesh</a>
+            <a href="/reserve" class="hover:text-gold transition-colors" data-i18n="nav_reserve">Rezervo Tavolinë</a>
+            <a href="/visit" class="hover:text-gold transition-colors" data-i18n="nav_visit">Vizito</a>
+            <a href="/order" class="hover:text-gold transition-colors" data-i18n="nav_order">Si të porosisni</a>
+            <button type="button" onclick="toggleOrderDrawer(true)" class="text-left hover:text-gold transition-colors cursor-pointer" data-i18n="nav_tray">Porosia Ime (Takeaway)</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-m text-cream/60"><p>&copy; 2026 Yummy Bistro Tiranë. <span data-i18n="footer_rights">Të gjitha të drejtat e rezervuara.</span></p></div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="order-drawer-backdrop" onclick="toggleOrderDrawer(false)" class="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 hidden transition-opacity duration-200"></div>
+  <aside id="order-drawer" role="dialog" aria-label="Order Tray" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl border-l-2 editorial-border transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b editorial-border flex items-center justify-between bg-cream-card">
+      <div><span class="text-label-s font-bold text-olive block" data-i18n="tray_kicker">POROSIA JUAJ</span><h2 class="font-serif text-headline-s font-bold text-bordeaux" data-i18n="tray_title">Porosia Ime</h2></div>
+      <button type="button" data-drawer-close onclick="toggleOrderDrawer(false)" class="p-2 rounded-r-btn border editorial-border text-charcoal hover:bg-cream-dark cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div id="tray-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    <div class="p-6 border-t editorial-border bg-cream-card space-y-4">
+      <div class="flex items-center justify-between text-body-m text-charcoal-muted"><span data-i18n="tray_prep_time">Koha e përafërt e përgatitjes:</span><span class="font-bold text-olive">15 – 20 min</span></div>
+      <div class="flex items-center justify-between text-title-m font-extrabold text-charcoal pt-2 border-t editorial-border"><span data-i18n="tray_total">Totali:</span><span id="tray-total-amount" class="font-serif text-headline-s text-bordeaux tabular-price">0 L</span></div>
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <button type="button" id="btn-takeaway" onclick="setOrderType('takeaway')" aria-pressed="true" class="min-h-11 py-2.5 rounded-r-btn border-2 font-bold text-label-m transition-colors bg-olive border-olive text-cream" data-i18n="order_takeaway">Marrje në Lokal</button>
+          <button type="button" id="btn-delivery" onclick="setOrderType('delivery')" aria-pressed="false" class="min-h-11 py-2.5 rounded-r-btn border editorial-border font-bold text-label-m transition-colors bg-cream text-charcoal hover:border-olive" data-i18n="order_delivery">Dërgesë</button>
+        </div>
+        <input id="tray-customer-name" type="text" maxlength="100" autocomplete="name" aria-label="Emri juaj" placeholder="Emri juaj..." class="w-full px-4 py-2.5 rounded-r-btn bg-cream border editorial-border text-body-m text-charcoal focus:outline-none focus:border-bordeaux" />
+        <input id="tray-phone" type="tel" maxlength="25" autocomplete="tel" aria-label="Numri i telefonit" placeholder="Numri i telefonit..." class="w-full px-4 py-2.5 rounded-r-btn bg-cream border editorial-border text-body-m text-charcoal focus:outline-none focus:border-bordeaux" />
+        <input id="tray-address" type="text" maxlength="200" aria-label="Adresa për dërgesë" placeholder="Adresa për dërgesë..." class="hidden w-full px-4 py-2.5 rounded-r-btn bg-cream border editorial-border text-body-m text-charcoal focus:outline-none focus:border-bordeaux" />
+        <p id="order-error" role="alert" class="hidden text-label-m font-semibold text-bordeaux bg-bordeaux/10 border editorial-border rounded-r-btn px-3 py-2 mb-2"></p>
+        <p id="order-closed-note" class="hidden text-label-m font-semibold text-bordeaux bg-bordeaux/10 border editorial-border rounded-r-btn px-3 py-2 mb-2" data-i18n="order_closed_note">Mbyllur tani — porositë pranohen 08:00–22:30. Do të hapim në 08:00.</p>
+        <button id="submit-tray-btn" type="button" onclick="submitTakeawayOrder()" disabled class="w-full py-3.5 rounded-r-btn bg-bordeaux disabled:opacity-40 hover:bg-bordeaux-dark text-cream font-bold text-body-m transition-colors shadow-md cursor-pointer disabled:cursor-not-allowed mt-2" data-i18n="tray_submit">Dërgo Porosinë</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if (event.target === this) closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="modal-panel bg-cream border-2 border-bordeaux/30 rounded-r-hero max-w-md w-full max-h-[85dvh] overflow-y-auto p-7 sm:p-8 shadow-2xl text-center space-y-5 relative">
+      <div class="anim-stamp w-16 h-16 rounded-r-card bg-olive text-cream flex items-center justify-center mx-auto shadow-md"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></div>
+      <div><span id="modal-kicker" class="text-label-m font-bold text-olive block mb-1">KONFIRMUAR</span><h3 id="modal-title" class="font-serif text-headline-s sm:text-headline-m font-bold text-bordeaux break-words">Rezervimi u Krye!</h3></div>
+      <div id="modal-summary" class="bg-cream-card border editorial-border rounded-r-card p-4 text-left text-body-m space-y-2 text-charcoal"></div>
+      <button type="button" data-modal-close onclick="closeModal()" class="min-h-11 w-full py-3.5 rounded-r-btn bg-bordeaux hover:bg-bordeaux-dark text-cream font-bold text-body-m transition-colors cursor-pointer" data-i18n="modal_close">Mbyll Dritaren</button>
+    </div>
+  </div>
+
+  <script src="/app.js?v=20261208a"></script>
+</body>
+</html>

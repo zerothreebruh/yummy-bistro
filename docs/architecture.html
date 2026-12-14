@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yummy Bistro — architecture &amp; data flow</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F6F1E7; color: #2C2623;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; padding: 40px 28px 56px; }
+  .wrap { max-width: 1480px; margin: 0 auto; }
+  header { margin-bottom: 22px; }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: .18em; color: #B88B4A; text-transform: uppercase; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; color: #6B2737; margin: 8px 0 6px; letter-spacing: -.3px; }
+  .sub { color: #5E554F; font-size: 14px; max-width: 960px; line-height: 1.55; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+  .stat { background: #fff; border: 1px solid rgba(107,39,55,.28); border-radius: 12px; padding: 10px 14px; min-width: 122px; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 19px; color: #6B2737; }
+  .stat span { font-size: 11px; color: #5E554F; font-weight: 600; }
+  .canvas { background: #fff; border: 1px solid rgba(107,39,55,.28); border-radius: 18px; padding: 14px; box-shadow: 0 18px 40px -28px rgba(44,38,35,.35); overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 980px; height: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 22px; margin: 20px 0 0; padding: 14px 18px; background: #fff;
+    border: 1px solid rgba(107,39,55,.28); border-radius: 12px; font-size: 12px; color: #5E554F; }
+  .legend i { display: inline-block; width: 26px; height: 0; border-top: 2px solid #6B2737; margin-right: 8px; vertical-align: middle; }
+  .legend .gold { border-top: 2px dashed #B88B4A; }
+  .legend .olive { border-top: 2px dashed #3D4F3D; }
+  .note { margin-top: 18px; font-size: 12px; color: #5E554F; line-height: 1.7; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; background: rgba(107,39,55,.07); padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 640px) { body { padding: 22px 14px 36px; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">yummy-bistro · architecture</div>
+    <h1>Reservations, orders and a live menu on one Worker</h1>
+    <p class="sub">The marketing site, a small JSON API and the admin dashboards are one Cloudflare Worker.
+      The menu is data in D1, its photos live in R2, and both are edited from <code>/admin/menu</code>.
+      The browser only ever calls <code>/api/*</code> and the Basic-auth admin routes.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>13</b><span>HTTP routes</span></div>
+    <div class="stat"><b>3</b><span>D1 tables</span></div>
+    <div class="stat"><b>107</b><span>menu items</span></div>
+    <div class="stat"><b>5 / min</b><span>per IP, per route</span></div>
+    <div class="stat"><b>32</b><span>static assets</span></div>
+    <div class="stat"><b>66 KiB</b><span>worker bundle</span></div>
+  </div>
+
+  <div class="canvas">
+<svg viewBox="0 0 1440 1130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yummy Bistro architecture and data flow">
+<defs>
+  <marker id="a-bordeaux" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B2737"/></marker>
+  <marker id="a-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B88B4A"/></marker>
+  <marker id="a-olive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4F3D"/></marker>
+</defs>
+<text x="60" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#B88B4A" text-anchor="start" letter-spacing="1.6">1</text>
+<text x="74" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#5E554F" text-anchor="start" letter-spacing="1.6">CLIENTS</text>
+<rect x="80" y="64" width="610" height="120" rx="12" fill="#FFFFFF" stroke="#3D4F3D" stroke-width="1.4"/>
+<text x="102" y="90" font-family="Georgia, serif" font-size="16" font-weight="800" fill="#3D4F3D" text-anchor="start">Visitor browser</text>
+<text x="102" y="112" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#5E554F" text-anchor="start">index.html — landing, reservation form, sq/en toggle</text>
+<text x="102" y="131" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#5E554F" text-anchor="start">menu.html — menu + search &amp; filters, order tray</text>
+<rect x="102" y="143" width="566" height="26" rx="7" fill="#3D4F3D" stroke="none" stroke-width="1.2"/>
+<text x="114" y="160" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#F6F1E7" text-anchor="start">app.js — loads /api/menu, cart in localStorage, fetch(), error mapping</text>
+<rect x="750" y="64" width="610" height="120" rx="12" fill="#FFFFFF" stroke="#3D4F3D" stroke-width="1.4"/>
+<text x="772" y="90" font-family="Georgia, serif" font-size="16" font-weight="800" fill="#3D4F3D" text-anchor="start">Staff browser</text>
+<text x="772" y="112" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#5E554F" text-anchor="start">/admin — reservations and orders</text>
+<text x="772" y="131" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#5E554F" text-anchor="start">/admin/menu — menu editor, dish photo upload</text>
+<rect x="772" y="143" width="566" height="26" rx="7" fill="#3D4F3D" stroke="none" stroke-width="1.2"/>
+<text x="784" y="160" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#F6F1E7" text-anchor="start">Basic auth · inline scripts → /api/admin/*</text>
+<text x="60" y="258" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#B88B4A" text-anchor="start" letter-spacing="1.6">2</text>
+<text x="74" y="258" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#5E554F" text-anchor="start" letter-spacing="1.6">CLOUDFLARE WORKER  ·  src/</text>
+<rect x="60" y="274" width="1320" height="526" rx="16" fill="#FFFDF8" stroke="#6B2737" stroke-width="1.6"/>
+<rect x="84" y="300" width="1272" height="40" rx="9" fill="#6B2737" stroke="none" stroke-width="1.2"/>
+<text x="100" y="325" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#F6F1E7" text-anchor="start">index.js router</text>
+<text x="218" y="325" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="400" fill="rgba(246,241,231,.88)" text-anchor="start">method + Content-Type checks  ·  security headers  ·  GET /api/health  ·  unknown /api/* → 404  ·  else → env.ASSETS</text>
+<rect x="84" y="372" width="326" height="220" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="100" y="392" width="44.04" height="18" rx="9" fill="#6B2737"/>
+<text x="122.02" y="404.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">POST</text>
+<text x="152.04" y="405" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/api/reservations</text>
+<text x="100" y="434" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">① guard() — 5 req/min per IP+route → 429</text>
+<text x="100" y="453" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">② validateReservation() → 422 errors[]</text>
+<text x="100" y="472" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    date 0–90 d · 6 fixed time slots</text>
+<text x="100" y="491" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    guests · indoor|terrace · name 2–100</text>
+<text x="100" y="510" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    phone 6–25 · notes ≤ 500</text>
+<text x="100" y="529" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">③ insertReservation(env.DB, data, ip)</text>
+<text x="100" y="548" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">④ ctx.waitUntil(notifyReservation())</text>
+<text x="100" y="576" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="600" fill="#5E554F" text-anchor="start">validate.js · db.js · mailer.js</text>
+<rect x="430" y="372" width="326" height="220" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="446" y="392" width="44.04" height="18" rx="9" fill="#6B2737"/>
+<text x="468.02" y="404.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">POST</text>
+<text x="498.04" y="405" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/api/orders</text>
+<text x="446" y="434" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">① guard() — same limiter, own bucket</text>
+<text x="446" y="453" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">② getMenuMap(env.DB) — live prices</text>
+<text x="446" y="472" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">③ validateOrder() → 422 errors[]</text>
+<text x="446" y="491" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    orderType · items 1–50 · qty 1–20</text>
+<text x="446" y="510" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    unknown or sold-out dish rejected</text>
+<text x="446" y="529" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">④ insertOrder() — total from D1</text>
+<text x="446" y="548" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">⑤ ctx.waitUntil(notifyOrder())</text>
+<text x="446" y="576" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="600" fill="#5E554F" text-anchor="start">validate.js · menu-store.js · db.js · mailer.js</text>
+<rect x="776" y="372" width="286" height="220" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="792" y="392" width="37.53" height="18" rx="9" fill="#3D4F3D"/>
+<text x="810.765" y="404.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">GET</text>
+<text x="837.53" y="405" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/api/menu</text>
+<text x="792" y="434" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">① listMenu(env.DB)</text>
+<text x="792" y="453" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    canonical category order, then</text>
+<text x="792" y="472" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    sort_order — no hardcoded list</text>
+<text x="792" y="491" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">② categories from categories.js</text>
+<text x="792" y="510" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    (admin-invented ones included)</text>
+<text x="792" y="529" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">③ Cache-Control: max-age=30</text>
+<text x="792" y="548" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">→ 200 { ok, items, categories }</text>
+<text x="792" y="576" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="600" fill="#5E554F" text-anchor="start">menu-store.js · categories.js</text>
+<rect x="1082" y="372" width="274" height="220" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="1098" y="392" width="37.53" height="18" rx="9" fill="#3D4F3D"/>
+<text x="1116.765" y="404.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">GET</text>
+<text x="1143.53" y="405" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/images/menu/:key</text>
+<text x="1098" y="434" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">① key validated — no traversal</text>
+<text x="1098" y="453" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">② env.MENU_IMAGES.get(key)</text>
+<text x="1098" y="472" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">③ immutable cache + ETag</text>
+<text x="1098" y="491" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">    If-None-Match → 304</text>
+<text x="1098" y="510" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">→ image · 404 when missing</text>
+<text x="1098" y="529" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start"></text>
+<text x="1098" y="548" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">Uploaded from /admin/menu, the</text>
+<text x="1098" y="567" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">browser downscales to 1280 px.</text>
+<rect x="84" y="618" width="386" height="164" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="100" y="638" width="44.04" height="18" rx="9" fill="#6B2737"/>
+<text x="122.02" y="650.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">POST</text>
+<text x="152.04" y="651" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/api/admin/{kind}/:id/status</text>
+<rect x="384" y="638" width="73.52" height="16" rx="8" fill="#B88B4A"/>
+<text x="420.76" y="649.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.6" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">basic auth</text>
+<text x="100" y="680" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">① Basic auth → 401 / 503</text>
+<text x="100" y="699" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">② JSON required → 415</text>
+<text x="100" y="718" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">③ per-table status whitelist → 400</text>
+<text x="100" y="737" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">④ UPDATE … 0 rows → 404</text>
+<text x="100" y="766" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="600" fill="#5E554F" text-anchor="start">auth.js · db.js</text>
+<rect x="490" y="618" width="340" height="164" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="506" y="638" width="37.53" height="18" rx="9" fill="#3D4F3D"/>
+<text x="524.765" y="650.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">GET</text>
+<text x="551.53" y="651" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/admin · /admin/menu</text>
+<rect x="744" y="638" width="73.52" height="16" rx="8" fill="#B88B4A"/>
+<text x="780.76" y="649.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.6" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">basic auth</text>
+<text x="506" y="680" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">/admin — reservations + orders</text>
+<text x="506" y="699" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#2C2623" text-anchor="start">/admin/menu — the menu editor</text>
+<text x="506" y="718" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">CSP · X-Frame-Options DENY</text>
+<text x="506" y="737" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.8" font-weight="400" fill="#5E554F" text-anchor="start">X-Robots-Tag: noindex · no-store</text>
+<text x="506" y="766" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="600" fill="#5E554F" text-anchor="start">admin.js · admin-menu.js</text>
+<rect x="850" y="618" width="506" height="164" rx="12" fill="#FAF7F1" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<rect x="866" y="638" width="44.04" height="18" rx="9" fill="#6B2737"/>
+<text x="888.02" y="650.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">POST</text>
+<text x="918.04" y="651" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.6" font-weight="700" fill="#6B2737" text-anchor="start">/api/admin/menu</text>
+<rect x="1270" y="638" width="73.52" height="16" rx="8" fill="#B88B4A"/>
+<text x="1306.76" y="649.6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.6" font-weight="700" fill="#F6F1E7" text-anchor="middle" letter-spacing="0.4">basic auth</text>
+<text x="866" y="680" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">POST   /api/admin/menu              create</text>
+<text x="866" y="697" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">PUT    /api/admin/menu/:id          replace</text>
+<text x="866" y="714" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">POST   /api/admin/menu/:id/availability   sell out</text>
+<text x="866" y="731" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">DELETE /api/admin/menu/:id          delete</text>
+<text x="866" y="748" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">POST   /api/admin/menu/upload       multipart → R2</text>
+<text x="866" y="766" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="600" fill="#5E554F" text-anchor="start">validate.js · menu-store.js · R2</text>
+<path d="M 247 340 L 247 368" fill="none" stroke="#6B2737" stroke-width="1.3" marker-end="url(#a-bordeaux)"/>
+<path d="M 593 340 L 593 368" fill="none" stroke="#6B2737" stroke-width="1.3" marker-end="url(#a-bordeaux)"/>
+<path d="M 919 340 L 919 368" fill="none" stroke="#6B2737" stroke-width="1.3" marker-end="url(#a-bordeaux)"/>
+<path d="M 1219 340 L 1219 368" fill="none" stroke="#6B2737" stroke-width="1.3" marker-end="url(#a-bordeaux)"/>
+<line x1="84" y1="610" x2="1356" y2="610" stroke="rgba(107,39,55,.28)" stroke-dasharray="4 4"/>
+<text x="84" y="604" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.8" font-weight="800" fill="#B88B4A" text-anchor="start" letter-spacing="1.3">ADMIN ROUTES  ·  BASIC AUTH</text>
+<path d="M 370 184 L 370 270" fill="none" stroke="#6B2737" stroke-width="2" marker-end="url(#a-bordeaux)"/>
+<text x="382" y="220" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#6B2737" text-anchor="start">fetch  GET /api/menu</text>
+<text x="382" y="235" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#6B2737" text-anchor="start">fetch  POST /api/reservations · /api/orders</text>
+<path d="M 1055 184 L 1055 270" fill="none" stroke="#6B2737" stroke-width="2" marker-end="url(#a-bordeaux)"/>
+<text x="1067" y="220" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#6B2737" text-anchor="start">GET /admin · /admin/menu (Basic auth)</text>
+<text x="1067" y="235" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#6B2737" text-anchor="start">POST/PUT/DELETE menu + upload</text>
+<text x="60" y="830" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#B88B4A" text-anchor="start" letter-spacing="1.6">3</text>
+<text x="74" y="830" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#5E554F" text-anchor="start" letter-spacing="1.6">STORAGE  &amp;  SERVICES</text>
+<rect x="84" y="850" width="560" height="190" rx="12" fill="#FFFFFF" stroke="#B88B4A" stroke-width="1.5"/>
+<text x="104" y="876" font-family="Georgia, serif" font-size="15" font-weight="800" fill="#6B2737" text-anchor="start">D1 · yummy-bistro</text>
+<text x="104" y="894" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="400" fill="#5E554F" text-anchor="start">migrations 0001 → 0004</text>
+<rect x="100" y="906" width="528" height="36" rx="8" fill="#FAF7F1" stroke="#D9CDBA" stroke-width="1.2"/>
+<text x="112" y="921" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="800" fill="#6B2737" text-anchor="start">reservations</text>
+<text x="112" y="935" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.8" font-weight="400" fill="#5E554F" text-anchor="start">date · time · guests · seating · name · phone · status · ip</text>
+<rect x="100" y="948" width="528" height="36" rx="8" fill="#FAF7F1" stroke="#D9CDBA" stroke-width="1.2"/>
+<text x="112" y="963" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="800" fill="#6B2737" text-anchor="start">orders</text>
+<text x="112" y="977" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.8" font-weight="400" fill="#5E554F" text-anchor="start">customer · phone · items_json · total · status · ip</text>
+<rect x="100" y="990" width="528" height="36" rx="8" fill="#FAF7F1" stroke="#D9CDBA" stroke-width="1.2"/>
+<text x="112" y="1005" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="800" fill="#6B2737" text-anchor="start">menu_items</text>
+<text x="112" y="1019" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.8" font-weight="400" fill="#5E554F" text-anchor="start">category · name_sq/en · price · image · available</text>
+<rect x="676" y="850" width="250" height="190" rx="12" fill="#FFFFFF" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<text x="696" y="876" font-family="Georgia, serif" font-size="15" font-weight="800" fill="#6B2737" text-anchor="start">R2 · menu photos</text>
+<text x="696" y="896" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.4" font-weight="400" fill="#5E554F" text-anchor="start">yummy-bistro-menu-images</text>
+<text x="696" y="924" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">written by the upload route,</text>
+<text x="696" y="941" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.8" font-weight="400" fill="#5E554F" text-anchor="start">read by /images/menu/:key</text>
+<rect x="696" y="958" width="210" height="30" rx="7" fill="rgba(107,39,55,.10)" stroke="none" stroke-width="1.2"/>
+<text x="706" y="977" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.8" font-weight="700" fill="#6B2737" text-anchor="start">max 5 MB · jpeg/png/webp/avif</text>
+<rect x="960" y="850" width="190" height="190" rx="12" fill="#FFFFFF" stroke="rgba(107,39,55,.28)" stroke-width="1.2"/>
+<text x="980" y="876" font-family="Georgia, serif" font-size="15" font-weight="800" fill="#6B2737" text-anchor="start">Resend API</text>
+<text x="980" y="896" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#5E554F" text-anchor="start">optional e-mail</text>
+<text x="980" y="924" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.4" font-weight="600" fill="#2C2623" text-anchor="start">POST /emails</text>
+<text x="980" y="944" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#5E554F" text-anchor="start">from MAIL_FROM</text>
+<text x="980" y="961" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#5E554F" text-anchor="start">to MAIL_TO</text>
+<rect x="980" y="980" width="150" height="30" rx="7" fill="rgba(107,39,55,.10)" stroke="none" stroke-width="1.2"/>
+<text x="990" y="999" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="9.8" font-weight="700" fill="#6B2737" text-anchor="start">no key → no-op</text>
+<rect x="1184" y="850" width="182" height="190" rx="12" fill="#FFFFFF" stroke="#3D4F3D" stroke-width="1.4"/>
+<text x="1200" y="876" font-family="Georgia, serif" font-size="15" font-weight="800" fill="#3D4F3D" text-anchor="start">Static assets</text>
+<text x="1200" y="896" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#5E554F" text-anchor="start">public/ · 32 files</text>
+<text x="1200" y="920" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#2C2623" text-anchor="start">index.html</text>
+<text x="1200" y="937" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#2C2623" text-anchor="start">menu.html</text>
+<text x="1200" y="954" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#2C2623" text-anchor="start">app.js</text>
+<text x="1200" y="971" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#2C2623" text-anchor="start">404.html</text>
+<text x="1200" y="988" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#2C2623" text-anchor="start">_headers</text>
+<text x="1200" y="1005" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.4" font-weight="400" fill="#2C2623" text-anchor="start">robots · sitemap</text>
+<path d="M 330 800 L 330 844" fill="none" stroke="#6B2737" stroke-width="2" marker-end="url(#a-bordeaux)"/>
+<text x="342" y="826" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="700" fill="#6B2737" text-anchor="start">SQL via db.js / menu-store.js</text>
+<path d="M 800 800 L 800 844" fill="none" stroke="#6B2737" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a-bordeaux)"/>
+<text x="812" y="826" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="700" fill="#6B2737" text-anchor="start">photo upload / read</text>
+<path d="M 1030 800 L 1030 844" fill="none" stroke="#B88B4A" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a-gold)"/>
+<text x="1042" y="826" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="700" fill="#B88B4A" text-anchor="start">after the response</text>
+<path d="M 1250 800 L 1250 844" fill="none" stroke="#3D4F3D" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a-olive)"/>
+<text x="1262" y="826" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="700" fill="#3D4F3D" text-anchor="start">not /api/* or /admin</text>
+<text x="60" y="1078" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="400" fill="#5E554F" text-anchor="start">Price and availability are read from D1 when an order is priced — the browser copy of the menu is presentation only.</text>
+<text x="60" y="1098" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.6" font-weight="400" fill="#5E554F" text-anchor="start">Menu edits are visible on the next page load; /api/menu is cacheable for 30 seconds.</text>
+</svg>
+  </div>
+
+  <div class="legend">
+    <span><i></i>HTTP request / response</span>
+    <span><i class="gold"></i>outbound e-mail (optional, post-response)</span>
+    <span><i class="olive"></i>static asset fallthrough</span>
+    <span>① ② ③ ④ — order of execution inside a handler</span>
+  </div>
+
+  <p class="note">Generated from the source in <code>src/</code>, <code>migrations/</code> and <code>public/</code>.
+    Menu prices are re-read from D1 for every order, so editing a price changes what is actually charged.</p>
+</div>
+</body>
+</html>

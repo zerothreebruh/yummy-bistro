@@ -1,0 +1,25 @@
+{
+  "name": "yummy-bistro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yummy Bistro Tirane — Cloudflare Worker (static assets + D1 + R2) powering the site, online reservations, takeaway orders and a self-service menu editor.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run --outdir .build",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "r2:create": "wrangler r2 bucket create yummy-bistro-menu-images",
+    "photos": "node scripts/style-photos.mjs",
+    "photos:compare": "node scripts/photo-compare.mjs",
+    "photos:og": "node scripts/build-og-image.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

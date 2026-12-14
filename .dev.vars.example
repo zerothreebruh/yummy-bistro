@@ -1,0 +1,10 @@
+# Local development secrets for `wrangler dev`.
+# Copy this file to `.dev.vars` (git-ignored) and fill in real values.
+#
+# Required for the /admin dashboard (Basic auth):
+ADMIN_USER=admin
+ADMIN_PASS=change-me
+
+# Optional: enables e-mail notifications for new reservations/orders.
+# In production set it with:  npx wrangler secret put RESEND_API_KEY
+# RESEND_API_KEY=re_xxxxxxxxx

@@ -1,0 +1,3 @@
+ALTER TABLE orders ADD COLUMN phone TEXT;
+ALTER TABLE orders ADD COLUMN address TEXT;
+ALTER TABLE orders ADD COLUMN order_type TEXT DEFAULT 'takeaway';

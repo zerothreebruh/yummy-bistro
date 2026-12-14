@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Yummy Bistro">
+  <rect width="64" height="64" rx="14" fill="#6B2737"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#B88B4A" stroke-width="2"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#F6F1E7" letter-spacing="-1">YB</text>
+</svg>

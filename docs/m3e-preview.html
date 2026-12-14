@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>M3E preview — yummybistrotirane.com</title>
+<style>
+  :root{
+    /* brand, today */
+    --cream:#F6F1E7; --cream-dark:#EDE5D5; --paper:#FAF7F1;
+    --bordeaux:#6B2737; --olive:#3D4F3D; --gold:#B88B4A; --ink:#2C2623; --ink-2:#5E554F;
+
+    /* M3E, fidelity, seed #6B2737 — roles from the documented tone mapping */
+    --md-primary:#934656; --md-on-primary:#ffffff;
+    --md-primary-container:#ffd9de; --md-on-primary-container:#3d0315;
+    --md-secondary:#7b545a; --md-secondary-container:#ffd9de; --md-on-secondary-container:#2f1318;
+    --md-tertiary:#2c6a3b; --md-tertiary-container:#aff3b7; --md-on-tertiary:#ffffff; --md-on-tertiary-container:#00210a;
+    --md-surface:#fff8f7; --md-surface-lowest:#ffffff; --md-surface-low:#fdf3f3;
+    --md-surface-container:#fae9ea; --md-surface-container-high:#f4e5e6;
+    --md-on-surface:#211a1b; --md-on-surface-variant:#534345;
+    --md-outline:#867275; --md-outline-variant:#d8c1c3;
+
+    --doc-bg:#F3EFE6; --doc-surface:#fff; --doc-line:rgba(44,38,35,.14);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--doc-bg);color:var(--ink);
+    font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:40px 32px 72px}
+  .wrap{max-width:1240px;margin:0 auto}
+  .kicker{font-size:11.5px;font-weight:500;color:var(--ink-2)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;font-weight:400;letter-spacing:-.2px;margin:8px 0 10px}
+  .lede{max-width:76ch;margin:0;color:var(--ink-2)}
+  .caveat{margin-top:14px;padding:12px 16px;border:1px solid var(--doc-line);border-radius:10px;background:#fff;
+    font-size:12.5px;color:var(--ink-2);max-width:86ch}
+
+  h2{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:40px 0 6px}
+  .sub{color:var(--ink-2);font-size:13px;margin:0 0 16px;max-width:78ch}
+
+  .seed{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:#fff;
+    border:1px solid var(--doc-line);border-radius:14px;padding:18px}
+  .seed .chip{height:96px;border-radius:12px;background:var(--bordeaux);display:flex;align-items:flex-end;
+    justify-content:center;padding-bottom:10px;color:#F6F1E7;font-size:11px;letter-spacing:.04em}
+  .seed dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:13px}
+  .seed dt{color:var(--ink-2)}
+  .seed dd{margin:0;font-variant-numeric:tabular-nums}
+  .seed .verdict{margin:10px 0 0;font-size:12.5px;color:var(--ink-2);grid-column:1/-1}
+
+  /* the two panels */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+  .panel{background:#fff;border:1px solid var(--doc-line);border-radius:14px;overflow:hidden}
+  .panel > header{padding:12px 16px;border-bottom:1px solid var(--doc-line);display:flex;justify-content:space-between;align-items:baseline}
+  .panel > header b{font-weight:500;font-size:13px}
+  .panel > header span{font-size:11.5px;color:var(--ink-2)}
+  .stage{padding:28px 24px 26px;min-height:420px}
+  .stage .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+  .stage h3{margin:0 0 12px;letter-spacing:-.01em}
+  .stage p{margin:0 0 20px;max-width:36ch}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .card-mini{margin-top:22px;display:flex;gap:12px;align-items:center;padding:12px}
+  .thumb{width:64px;height:48px;flex:none;background:#d9c7b6}
+  .meta{flex:1;min-width:0}
+  .meta b{display:block;font-size:13px;font-weight:500}
+  .meta span{font-size:12px}
+  .price{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* today */
+  .today{background:var(--cream)}
+  .today .eyebrow{color:var(--gold)}
+  .today h3{font-family:Georgia,"Playfair Display",serif;font-weight:700;font-size:34px;line-height:1.08;color:var(--bordeaux);max-width:18ch}
+  .today p{color:var(--ink-2);font-size:13.5px}
+  .today .cta{background:var(--bordeaux);color:var(--cream);border:0;border-radius:16px;padding:14px 22px;font:inherit;font-weight:700;font-size:13.5px}
+  .today .ghost{background:transparent;color:var(--bordeaux);border:2px solid rgba(107,39,55,.3);border-radius:16px;padding:12px 20px;font:inherit;font-weight:700;font-size:13.5px}
+  .today .card-mini{background:var(--paper);border:1px solid rgba(107,39,55,.2);border-radius:16px}
+  .today .meta span{color:var(--ink-2)}
+  .today .price{color:var(--bordeaux);font-weight:700}
+
+  /* M3E */
+  .m3e{background:var(--md-surface);color:var(--md-on-surface)}
+  .m3e .eyebrow{color:var(--md-primary);font-size:12px;font-weight:500;letter-spacing:.5px;text-transform:none}
+  .m3e h3{font-size:45px;line-height:52px;font-weight:400;color:var(--md-on-surface);max-width:16ch}
+  .m3e p{color:var(--md-on-surface-variant);font-size:16px;line-height:24px;letter-spacing:.5px}
+  .m3e .cta{background:var(--md-primary);color:var(--md-on-primary);border:0;border-radius:8px;padding:12px 20px;
+    font:inherit;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
+  .m3e .ghost{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline);border-radius:8px;padding:11px 19px;
+    font:inherit;font-size:14px;font-weight:500;letter-spacing:.1px}
+  .m3e .card-mini{background:var(--md-surface-container);border-radius:12px;padding:12px}
+  .m3e .meta b{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px}
+  .m3e .meta span{color:var(--md-on-surface-variant);font-size:12px;letter-spacing:.4px}
+  .m3e .price{color:var(--md-primary);font-weight:500;font-size:16px}
+  .m3e .pill{background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);border-radius:999px;
+    padding:4px 10px;font-size:12px;font-weight:500;letter-spacing:.5px}
+  .today .pill{background:rgba(61,79,61,.12);color:var(--olive);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700}
+
+  .scheme-note{margin-top:16px;background:#fff;border:1px solid var(--doc-line);border-radius:12px;padding:16px}
+  .scheme-note p{margin:0 0 12px;font-size:13px;color:var(--ink-2);max-width:80ch}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .sw{flex:1;min-width:150px;border:1px solid var(--doc-line);border-radius:10px;overflow:hidden}
+  .sw i{display:block;height:56px}
+  .sw span{display:block;padding:8px 10px;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--doc-line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid rgba(44,38,35,.08);font-size:12.8px;vertical-align:top}
+  th{font-weight:500;color:var(--ink-2);font-size:11.5px;letter-spacing:.02em}
+  tr:last-child td{border-bottom:0}
+  td code{font-family:ui-monospace,Consolas,monospace;font-size:11.8px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+  .verdict section{background:#fff;border:1px solid var(--doc-line);border-radius:12px;padding:18px}
+  .verdict h3{font-family:Georgia,serif;font-size:16px;font-weight:400;margin:0 0 10px}
+  .verdict ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:13px}
+  .verdict li{margin-bottom:6px}
+  .verdict li b{color:var(--ink);font-weight:500}
+  .call{grid-column:1/-1;background:#fff;border:1px solid var(--doc-line);border-left:0;border-radius:12px;padding:18px;font-size:13.5px;color:var(--ink-2)}
+  .call b{color:var(--ink);font-weight:500}
+
+  @media(max-width:900px){.panels,.verdict,.seed{grid-template-columns:1fr}h3{font-size:32px!important}.m3e h3{font-size:36px!important;line-height:44px!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Material 3 Expressive · preview</div>
+  <h1>What M3E would do to yummybistrotirane.com</h1>
+  <p class="lede">Same content, same copy, same dish photographs — rebuilt on M3 tokens instead of the bistro's
+    cream-and-bordeaux world. The palette below is generated from the brand seed <code>#6B2737</code> with
+    <code>scheme: fidelity</code>, the setting that keeps the brand hue. Nothing in the site was changed.</p>
+
+  <div class="caveat">
+    Preview, not the shipping page: this is a reconstruction of the hero and one menu card so the two languages
+    can be compared honestly. M3E's typeface is Google Sans Flex; it is not installed here, so the M3 panel uses
+    the system sans. The M3 colours come from HCT tonal palettes generated from the brand seed and mapped to roles
+    per the M3 light-theme tone table (the installed generator is an approximation of the official
+    <code>&lt;m3e-theme&gt;</code>, so a same-named scheme can differ by a few values).
+  </div>
+
+  <h2>The seed</h2>
+  <p class="sub">One colour drives everything: the accents and the tint of every surface. The number that decides
+    whether a brand survives M3E is the seed's chroma.</p>
+  <div class="seed">
+    <div class="chip">#6B2737</div>
+    <dl>
+      <dt>HCT</dt><dd>7.9° hue · 40.3 chroma · 26.3 tone</dd>
+      <dt>Neutral chroma</dt><dd>5 (fidelity) · 8 (expressive)</dd>
+      <dt>Band</dt><dd>40–55 → surfaces carry a faint tint, accents stay clear</dd>
+    </dl>
+    <p class="verdict">The brand passes the mechanism test: at chroma 40 the surfaces pick up a faint warm tint
+      rather than a muddy cast, so M3E would not wreck the page the way it does with a saturated seed. The problem
+      is tone, not chroma — see below.</p>
+  </div>
+
+  <h2>Side by side</h2>
+  <p class="sub">Same hero, same copy, same card. Left: what ships today. Right: the M3E fidelity mapping of the
+    same brand.</p>
+
+  <div class="panels">
+    <div class="panel today">
+      <header><b>Today</b><span>cream #F6F1E7 · bordeaux #6B2737 · Playfair 34/700</span></header>
+      <div class="stage">
+        <p class="eyebrow">Kuzhinë evropiane · Tiranë</p>
+        <h3>Shije e freskët evropiane, e përgatitur në çast.</h3>
+        <p>Nga mëngjeset energjike te drekat e biznesit dhe darkat e shtruara, përballë Inxhinierisë.</p>
+        <div class="row"><button class="cta">Rezervo Tavolinë</button><button class="ghost">Shiko Menu</button></div>
+        <div class="card-mini">
+          <div class="thumb"></div>
+          <div class="meta"><b>Petulla Shtëpie</b><span>Mëngjesi · <span class="pill">🌿 Veg</span></span></div>
+          <div class="price">250 L</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel m3e">
+      <header><b>M3E · fidelity</b><span>surface #fff8f7 · primary #934656 · display 45/400</span></header>
+      <div class="stage">
+        <p class="eyebrow">Kuzhinë evropiane · Tiranë</p>
+        <h3>Shije e freskët evropiane, e përgatitur në çast.</h3>
+        <p>Nga mëngjeset energjike te drekat e biznesit dhe darkat e shtruara, përballë Inxhinierisë.</p>
+        <div class="row"><button class="cta">Rezervo Tavolinë</button><button class="ghost">Shiko Menu</button></div>
+        <div class="card-mini">
+          <div class="thumb"></div>
+          <div class="meta"><b>Petulla Shtëpie</b><span>Mëngjesi · <span class="pill">Veg</span></span></div>
+          <div class="price">250 L</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scheme-note">
+    <p><b>The scheme matters more than the seed.</b> With M3E's default <code>expressive</code> scheme the same
+      seed detaches from its hue: primary lands on blue, not bordeaux. Only <code>fidelity</code> keeps the brand.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#6B2737"></i><span>today · #6B2737</span></div>
+      <div class="sw"><i style="background:#934656"></i><span>fidelity primary · #934656</span></div>
+      <div class="sw"><i style="background:#ffd9de"></i><span>fidelity container · #ffd9de</span></div>
+      <div class="sw"><i style="background:#216392"></i><span>expressive primary · #216392</span></div>
+      <div class="sw"><i style="background:#003011"></i><span>fidelity tertiary · #003011</span></div>
+    </div>
+  </div>
+
+  <h2>What actually changes</h2>
+  <p class="sub">Every value on the right is a token. That is M3E's real gift: nothing is eyeballed. It is also
+    where the identity goes.</p>
+
+  <table aria-label="Colour roles">
+    <thead><tr><th>Role</th><th>M3E value</th><th>Today</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>primary / action</td><td><span class="dot" style="background:#934656"></span><code>#934656</code></td><td><code>#6B2737</code></td><td>M3 primary is tone 40 — lighter than the brand's tone 26</td></tr>
+      <tr><td>primary-container</td><td><span class="dot" style="background:#ffd9de"></span><code>#ffd9de</code></td><td><code>#EDE5D5</code></td><td>the deep bordeaux has no direct role; it survives as on-primary-container #3d0315</td></tr>
+      <tr><td>surface</td><td><span class="dot" style="background:#fff8f7"></span><code>#fff8f7</code></td><td><code>#F6F1E7</code></td><td>cream → near-white with a pink tint; the paper world goes</td></tr>
+      <tr><td>on-surface</td><td><span class="dot" style="background:#211a1b"></span><code>#211a1b</code></td><td><code>#2C2623</code></td><td>close enough</td></tr>
+      <tr><td>tertiary</td><td><span class="dot" style="background:#2c6a3b"></span><code>#2c6a3b</code></td><td><code>#3D4F3D</code></td><td>the olive survives as the third accent family</td></tr>
+      <tr><td>outline</td><td><span class="dot" style="background:#867275"></span><code>#867275</code></td><td><code>rgba(107,39,55,.2)</code></td><td>hairlines become a role, not an alpha</td></tr>
+    </tbody>
+  </table>
+
+  <table aria-label="Type roles" style="margin-top:16px">
+    <thead><tr><th>Element</th><th>Today</th><th>M3E role</th><th>Δ</th></tr></thead>
+    <tbody>
+      <tr><td>Hero headline</td><td>Playfair 34–60px / 700</td><td><code>display-medium</code> 45/52 / 400 (Google Sans Flex)</td><td>serif display face → geometric sans; weight 700 → 400</td></tr>
+      <tr><td>Section title</td><td>Playfair 30–36 / 700</td><td><code>headline-large</code> 32/40 / 400</td><td>same size, loses the serif</td></tr>
+      <tr><td>Body</td><td>Inter 14–16 / 400</td><td><code>body-large</code> 16/24 / 400 · tracking .5px</td><td>nearly identical</td></tr>
+      <tr><td>Button</td><td>Inter 13–14 / 700</td><td><code>label-large</code> 14/20 / 500</td><td>lighter, tighter spec</td></tr>
+      <tr><td>Card meta</td><td>Inter 11–12 / 600</td><td><code>label-small</code> 11/16 / 500</td><td>one role replaces three ad-hoc sizes</td></tr>
+    </tbody>
+  </table>
+
+  <table aria-label="Shape and motion" style="margin-top:16px">
+    <thead><tr><th>Element</th><th>Today</th><th>M3E</th></tr></thead>
+    <tbody>
+      <tr><td>Hero / large container</td><td>16px</td><td><code>extra-large</code> 28</td></tr>
+      <tr><td>Card</td><td>16px</td><td><code>medium</code> 12</td></tr>
+      <tr><td>Button</td><td>16px</td><td><code>small</code> 8</td></tr>
+      <tr><td>Category chip</td><td>full</td><td><code>full</code> (chips are the legitimate pill)</td></tr>
+      <tr><td>Hover / press</td><td>transition-all 300ms</td><td><code>effects-fast</code> · <code>effects-default</code></td></tr>
+      <tr><td>Panels, sheets</td><td>none</td><td><code>spatial-default</code> spring, shape morph available</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Verdict</h2>
+  <div class="verdict">
+    <section>
+      <h3>What survives</h3>
+      <ul>
+        <li><b>The colour family.</b> Chroma 40 keeps the surfaces calm and the accents honest at fidelity.</li>
+        <li><b>The olive.</b> It lands as tertiary #2c6a3b, so the two-colour brand still has two colours.</li>
+        <li><b>Content and hierarchy.</b> Dish photo, name, price, two actions — M3E has no argument with any of it.</li>
+        <li><b>Discipline.</b> Roles and the 15 type roles remove the ad-hoc sizes the current page carries.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>What it costs</h3>
+      <ul>
+        <li><b>The bordeaux as a surface colour.</b> M3's primary is tone 40 (#934656), a dusty rose; the deep
+          #6B2737 can only live in container/on-container roles.</li>
+        <li><b>The paper.</b> #F6F1E7 → #fff8f7. The bistro reads warm-paper; M3 reads white with a tint.</li>
+        <li><b>The serif.</b> Playfair cannot be a display role; M3E's typeface is a geometric sans.</li>
+        <li><b>Whitespace character.</b> M3E wants larger containers (28) and bolder display sizes — the page gets
+          more energetic and less quiet.</li>
+      </ul>
+    </section>
+    <div class="call">
+      <b>Recommendation.</b> Don't convert. The value M3E would add here is system, not surface: adopt the 15-role
+      type scale and the 8/12/16/28 radius scale inside the existing cream-and-bordeaux world, and keep the serif
+      where it is. If M3E is genuinely the direction you want, it has to be <code>fidelity</code> with the brand
+      used as an override on-primary-container, and the surface tint has to stay warm by hand — at which point you
+      are using M3E's structure with a custom skin, which is more work than the current system for a look that is
+      already deliberate.
+    </div>
+  </div>
+</div>
+</body>
+</html>
