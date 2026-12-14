@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yummy Bistro — Kuzhinë Evropiane | Tiranë</title>
+    <meta name="description" content="Yummy Bistro në Tiranë: kuzhinë evropiane për mëngjes, drekë biznesi dhe darkë. Rezervo online. Rruga Muhamet Gjallosha." />
+    <meta name="theme-color" content="#6B2737" />
+    <link rel="canonical" href="https://yummybistrotirane.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontSize: {
+              'display-l': ['64px', { lineHeight: '66px', letterSpacing: '-0.6px' }],
+              'display-s': ['42px', { lineHeight: '46px', letterSpacing: '-0.4px' }],
+              'display-m': ['50px', { lineHeight: '54px', letterSpacing: '-0.4px' }],
+              'headline-l': ['34px', { lineHeight: '40px' }],
+              'headline-m': ['28px', { lineHeight: '36px' }],
+              'headline-s': ['24px', { lineHeight: '32px' }],
+              'title-l': ['22px', { lineHeight: '28px' }],
+              'title-m': ['16px', { lineHeight: '24px', letterSpacing: '0.15px' }],
+              'title-s': ['14px', { lineHeight: '20px', letterSpacing: '0.1px' }],
+              'body-l': ['16px', { lineHeight: '24px', letterSpacing: '0.5px' }],
+              'body-m': ['14px', { lineHeight: '20px', letterSpacing: '0.25px' }],
+              'body-s': ['12px', { lineHeight: '16px', letterSpacing: '0.4px' }],
+              'label-l': ['14px', { lineHeight: '20px', letterSpacing: '0.1px' }],
+              'label-m': ['12px', { lineHeight: '16px', letterSpacing: '0.5px' }],
+              'label-s': ['11px', { lineHeight: '16px', letterSpacing: '0.5px' }],
+            },
+            borderRadius: { 'r-btn': '8px', 'r-card': '12px', 'r-panel': '16px', 'r-hero': '28px' },
+            colors: {
+              cream: { DEFAULT: '#F6F1E7', dark: '#EDE5D5', card: '#FAF7F1' },
+              bordeaux: { DEFAULT: '#6B2737', dark: '#521C29', light: '#873448' },
+              olive: { DEFAULT: '#3D4F3D', dark: '#2D3B2D', light: '#526952' },
+              charcoal: { DEFAULT: '#2C2623', muted: '#5E554F' },
+              gold: '#B88B4A',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Archivo"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #F6F1E7;
+        color: #2C2623;
+        font-family: 'Archivo', sans-serif;
+        overflow-x: hidden;
+      }
+      .photo-brand {
+        filter: saturate(1.06) contrast(1.05) brightness(1.02) sepia(0.10) hue-rotate(-4deg);
+      }
+      .tabular-price {
+        font-variant-numeric: tabular-nums;
+      }
+      .editorial-border {
+        border-color: rgba(107, 39, 55, 0.2);
+      }
+      .card-shadow {
+        box-shadow: 0 10px 30px -10px rgba(44, 38, 35, 0.08);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid #6B2737;
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+      }
+      .skip-link:focus {
+        left: 12px;
+        top: 12px;
+        background: #6B2737;
+        color: #F6F1E7;
+        padding: 0.625rem 1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        box-shadow: 0 8px 24px -8px rgba(44, 38, 35, 0.5);
+      }
+      :root {
+        --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+        --dur-tap: 120ms;
+        --dur-state: 220ms;
+        --dur-settle: 320ms;
+      }
+    </style>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body class="antialiased selection:bg-bordeaux selection:text-cream">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

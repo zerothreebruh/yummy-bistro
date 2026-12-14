@@ -14,12 +14,20 @@
     "photos": "node scripts/style-photos.mjs",
     "photos:compare": "node scripts/photo-compare.mjs",
     "photos:og": "node scripts/build-og-image.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "frontend:dev": "vite --config frontend/vite.config.js",
+    "frontend:build": "vite build --config frontend/vite.config.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
   }
 }

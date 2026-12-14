@@ -8,7 +8,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/admin", "/admin/*", "/images/menu/*", "/menu.jsonld"],
-    "not_found_handling": "404-page"
+    "not_found_handling": "single-page-application"
   },
   "d1_databases": [
     {
