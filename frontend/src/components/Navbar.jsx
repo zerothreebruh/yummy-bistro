@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 
-export function Navbar({ activePath, setActivePath }) {
+export function Navbar({ activePath, setActivePath, openOrderDrawer }) {
   const [lang, setLang] = useState(localStorage.getItem('yummyLang') === 'en' ? 'en' : 'sq');
   const [mobileOpen, setMobileOpen] = useState(false);
   const { totalQty } = useCart();
@@ -19,7 +19,6 @@ export function Navbar({ activePath, setActivePath }) {
   };
 
   const routes = [
-    { path: '/', label: t('nav_home'), key: 'nav_home' },
     { path: '/menu', label: t('nav_menu'), key: 'nav_menu' },
     { path: '/about', label: t('nav_about'), key: 'nav_about' },
     { path: '/reserve', label: t('nav_reserve'), key: 'nav_reserve' },
@@ -51,21 +50,31 @@ export function Navbar({ activePath, setActivePath }) {
               <button id="lang-sq" type="button" onClick={() => lang === 'sq' ? null : toggleLang()} aria-pressed={lang === 'sq'} className={`min-h-11 px-3 py-1 rounded-full text-label-m font-bold transition-colors ${lang === 'sq' ? 'bg-bordeaux text-cream shadow-sm' : 'text-charcoal-muted hover:text-charcoal'} cursor-pointer`}>SQ</button>
               <button id="lang-en" type="button" onClick={() => lang === 'en' ? null : toggleLang()} aria-pressed={lang === 'en'} className={`min-h-11 px-3 py-1 rounded-full text-label-m font-bold transition-colors ${lang === 'en' ? 'bg-bordeaux text-cream shadow-sm' : 'text-charcoal-muted hover:text-charcoal'} cursor-pointer`}>EN</button>
             </div>
-            <button type="button" className="relative inline-flex items-center gap-2 bg-olive hover:bg-olive-dark text-cream px-3.5 sm:px-4 py-2.5 rounded-full text-label-m sm:text-body-m font-semibold transition-colors shadow-sm cursor-pointer" onClick={() => setActivePath('/order')}>
+            <button type="button" className="relative inline-flex items-center gap-2 bg-olive hover:bg-olive-dark text-cream px-3.5 sm:px-4 py-2.5 rounded-full text-label-m sm:text-body-m font-semibold transition-colors shadow-sm cursor-pointer" onClick={openOrderDrawer}>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
               <span className="hidden sm:inline whitespace-nowrap">{t('nav_tray')}</span>
-              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-bordeaux text-cream text-label-s font-bold tabular-price">{totalQty}</span>
+              <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-bordeaux text-cream text-label-s font-bold tabular-price">
+                {totalQty}
+              </span>
+              {/* Terracotta accent badge for new orders */}
+              {totalQty > 0 && <span className="absolute -top-0.5 -right-0.5 rounded-full bg-terracotta text-xs text-cream font-bold border-2 border-cream">+{totalQty}</span>}
             </button>
             <button id="mobile-menu-btn" type="button" onClick={() => setMobileOpen(!mobileOpen)} aria-controls="mobile-nav" aria-expanded={mobileOpen} aria-label="Open menu" className="lg:hidden min-h-11 min-w-11 p-2.5 rounded-r-btn border editorial-border text-bordeaux hover:bg-cream-dark cursor-pointer">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
             </button>
           </div>
         </div>
-        <div id="mobile-nav" className={`hidden lg:hidden border-t editorial-border bg-cream px-4 py-4 space-y-3 ${mobileOpen ? '' : 'hidden'}`}>
+        <div id="mobile-nav" className={`border-t editorial-border bg-cream px-4 py-4 space-y-3 ${mobileOpen ? '' : 'hidden'}`}>
           {routes.map((r) => (
-            <a key={r.path} href={r.path} className="block py-2 text-body-l font-semibold text-charcoal" onClick={() => { setActivePath(r.path); setMobileOpen(false); }}>{r.label}</a>
-          ))}
-          <a href="tel:+355684888093" className="block py-2 text-body-l font-semibold text-bordeaux">+355 68 488 8093</a>
+              <a key={r.path} href={r.path} className="flex items-center gap-3 py-2.5 text-body-l font-medium text-charcoal hover:text-bordeaux transition-colors" onClick={() => { setActivePath(r.path); setMobileOpen(false); }}>
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                <span>{r.label}</span>
+              </a>
+            ))}
+          <a href="tel:+355684888093" className="flex items-center gap-3 py-2.5 text-body-l font-medium text-bordeaux hover:text-olive transition-colors">
+              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3a2 2 0 012 2v3m2-5h3a2 2 0 012 2v3m2-5h3a2 2 0 012 2v3m-2-5h-3a2 2 0 01-2-2v-3m-2-5h-3a2 2 0 01-2-2v-3m2-5h3a2 2 0 012-2v-3m2 7h3a2 2 0 012 2v3m2-7h-3a2 2 0 01-2-2v-3m-6-7a2 2 0 01-2-2h-3a2 2 0 01-2-2v3m-2 7h-3a2 2 0 01-2-2v3m2 7h3a2 2 0 012 2v3m2-7h3a2 2 0 012 2v3" /></svg>
+              +355 68 488 8093
+            </a>
         </div>
       </header>
     </>
@@ -74,9 +83,7 @@ export function Navbar({ activePath, setActivePath }) {
 
 const I18N = {
   sq: {
-    nav_home: 'Kryefaqja', nav_menu: 'Menu', nav_about: 'Rreth Nesh', nav_reserve: 'Rezervo Tavolinë', nav_visit: 'Vizito', nav_tray: 'Porosia Ime',
   },
   en: {
-    nav_home: 'Home', nav_menu: 'Menu', nav_about: 'About', nav_reserve: 'Book a Table', nav_visit: 'Visit', nav_tray: 'Order Tray',
   },
 };

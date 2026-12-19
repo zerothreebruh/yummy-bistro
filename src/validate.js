@@ -27,7 +27,7 @@ export function validateReservation(input) {
   const errors = []; const b = input || {};
   const date = String(b.date ?? ''), time = String(b.time ?? ''), guests = String(b.guests ?? ''), seating = String(b.seating ?? ''), name = String(b.name ?? '').trim(), phone = String(b.phone ?? '').trim(), notes = String(b.notes ?? '').trim();
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { errors.push('date_format'); } 
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { errors.push('date_format'); }
   else { const today = new Date(new Date().toDateString()); const target = new Date(date + 'T00:00:00'); const diff = Math.round((target - today) / DAY); if (diff < 0) errors.push('date_past'); if (diff > 90) errors.push('date_too_far'); }
   if (!TIME_SLOTS.has(time)) errors.push('time');
   else if (date === tiraneNow().date) {
@@ -53,7 +53,7 @@ export function validateOrder(input, menu) {
   const phone = String(b.phone ?? '').trim();
   const address = String(b.address ?? '').trim();
   const orderType = String(b.orderType ?? 'takeaway');
-  
+
   if (!items || items.length === 0) errors.push('items_empty');
   else if (items.length > 50) errors.push('items_too_many');
   else {
@@ -70,7 +70,7 @@ export function validateOrder(input, menu) {
   if (!PHONE_RE.test(phone)) errors.push('phone');
   if (address.length > MAX_ADDRESS) errors.push('address');
   if (orderType === 'delivery' && address.length < 5) errors.push('address');
-  
+
   if (errors.length) return { ok: false, errors };
 
   const merged = new Map();
@@ -82,7 +82,7 @@ export function validateOrder(input, menu) {
     return { id, qty, name: entry.name, price: entry.price, subtotal: entry.price * qty };
   });
   const total = normalized.reduce((s, it) => s + it.subtotal, 0);
-  
+
   return { ok: true, data: { customerName, phone, address: orderType === 'delivery' ? address : '', orderType, items: normalized, total } };
 }
 

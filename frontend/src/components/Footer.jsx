@@ -16,9 +16,9 @@ export function Footer({ setActivePath }) {
   };
 
   return (
-    <footer id="location" className="bg-charcoal text-cream pt-16 pb-12">
+    <footer id="location" className="bg-warm-charcoal text-cream pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-terracotta/20">
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-r-card bg-bordeaux border-2 border-gold flex items-center justify-center">
@@ -66,6 +66,14 @@ export function Footer({ setActivePath }) {
         </div>
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-m text-cream/60">
           <p>&copy; 2026 Yummy Bistro Tiranë. <span>{t('footer_rights')}</span></p>
+          <div className="flex items-center gap-4">
+            <a href="https://www.instagram.com/yummybistrotirane" target="_blank" rel="noopener noreferrer" className="text-cream/75 hover:text-gold transition-colors" aria-label="Instagram">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657a4 4 0 01-5.656 0l-2.03 2.03a4 4 0 01-5.656-5.657l2.06-2.059a4 4 0 015.656 0l1.718 1.717 1.72-1.72a4 4 0 010 5.656z" /><path strokeLinecap="round" strokeLinejoin="round" d="M1 12s4-8 12-8 12 8 12 8-4 8-12 8-12-8-12-8z" /></svg>
+            </a>
+            <a href="https://www.facebook.com/yummybistrotirane" target="_blank" rel="noopener noreferrer" className="text-cream/75 hover:text-gold transition-colors" aria-label="Facebook">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M18 16h2v-4h-2m0-4h-2v-4m0 8H6v4h2v4h12v-4h-2v4h-4zM6 14a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

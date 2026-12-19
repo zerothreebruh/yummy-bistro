@@ -31,6 +31,7 @@ export function Reserve() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
+    setSubmitting(true);
     try {
       await api.createReservation({
         date,
@@ -44,6 +45,8 @@ export function Reserve() {
       setSuccess(true);
     } catch (err) {
       setError(err.message || 'Shumë kërkesa — provoni pas një minute.');
+    } finally {
+      setSubmitting(false);
     }
   };
 

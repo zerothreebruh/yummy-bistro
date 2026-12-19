@@ -65,32 +65,35 @@ export function OrderDrawer({ isOpen, onClose }) {
 
   return (
     <>
-      <div id="order-drawer-backdrop" className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 transition-opacity duration-200" onClick={onClose} />
-      <aside id="order-drawer" role="dialog" aria-label="Order Tray" className="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl border-l-2 editorial-border transform transition-transform duration-300 flex flex-col translate-x-0">
+      <div id="order-drawer-backdrop" className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 transition-opacity duration-200 ease-out" onClick={onClose} />
+      <aside id="order-drawer" role="dialog" aria-label="Order Tray" className="fixed top-0 right-0 h-full max-w-md bg-white z-50 shadow-2xl border-l-2 border-bordeaux transform transition-transform duration-300 ease-out w-72 max-w-sm overflow-y-auto border-r rounded-r-lg">
         <div className="p-6 border-b editorial-border flex items-center justify-between bg-cream-card">
           <div>
             <span className="text-label-s font-bold text-olive block">POROSIA JUAJ</span>
             <h2 className="font-serif text-headline-s font-bold text-bordeaux">Porosia Ime</h2>
           </div>
-          <button type="button" onClick={onClose} className="p-2 rounded-r-btn border editorial-border text-charcoal hover:bg-cream-dark cursor-pointer">
+          <button type="button" onClick={onClose} className="p-2 rounded-r-btn border editorial-border text-charcoal hover:bg-cream-dark cursor-pointer transition-all">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {itemCount === 0 ? (
-            <div className="text-center py-10"><p className="text-body-m text-charcoal-muted">Shporta juaj është bosh. Shtoni pjata nga menu për të përgatitur porosinë.</p></div>
+            <div className="text-center py-10">
+              <p className="text-body-m text-charcoal-muted">Shporta juaj është bosh.</p>
+              <p className="text-sm text-charcoal-muted mt-1">Shtoni pjata nga menu për të përgatitur porosinë.</p>
+            </div>
           ) : (
             <div className="space-y-4">
               {Object.entries(cart).map(([itemId, qty]) => (
-                <div key={itemId} className="flex items-center justify-between gap-4 bg-cream-card p-3 rounded-r-card border editorial-border">
+                <div key={itemId} className="flex items-center justify-between gap-4 bg-cream-card p-3 rounded-r-card border editorial-border hover:bg-cream-card/80 transition-colors">
                   <div className="flex-1">
-                    <p className="text-body-m font-semibold text-charcoal">Dish #{itemId.slice(-6)}</p>
+                    <p className="text-body-m font-semibold text-charcoal line-clamp line-clamp-line-clamp-1 max-w-32">Dish #{itemId.slice(-6)}</p>
                     <p className="text-label-s text-charcoal-muted">Qty: {qty}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => updateCart(itemId, -1)} className="w-6 h-6 rounded-r-btn hover:bg-white/15 font-bold text-body-m cursor-pointer">&minus;</button>
+                    <button type="button" onClick={() => updateCart(itemId, -1)} className="w-6 h-6 rounded-s-btn hover:bg-white/15 font-bold text-body-m cursor-pointer transition-colors">&minus;</button>
                     <span className="text-label-m font-extrabold tabular-price min-w-[16px] text-center">{qty}</span>
-                    <button type="button" onClick={() => updateCart(itemId, 1)} className="w-6 h-6 rounded-r-btn hover:bg-white/15 font-bold text-body-m cursor-pointer">&plus;</button>
+                    <button type="button" onClick={() => updateCart(itemId, 1)} className="w-6 h-6 rounded-s-btn hover:bg-white/15 font-bold text-body-m cursor-pointer transition-colors">&plus;</button>
                   </div>
                 </div>
               ))}
@@ -99,7 +102,7 @@ export function OrderDrawer({ isOpen, onClose }) {
         </div>
         <div className="p-6 border-t editorial-border bg-cream-card space-y-4">
           <div className="flex items-center justify-between text-body-m text-charcoal-muted"><span>Koha e përafërt e përgatitjes:</span><span className="font-bold text-olive">15 – 20 min</span></div>
-          <div className="flex items-center justify-between text-title-m font-extrabold text-charcoal pt-2 border-t editorial-border"><span>Totali:</span><span className="font-serif text-headline-s text-bordeaux tabular-price">{formatLeke(0)}</span></div>
+          <div className="flex items-center justify-between text-title-m font-extrabold text-charcoal pt-2 border-t editorial-border"><span>Totali:</span><span className="font-serif text-headline-s text-bordeaux tabular-price">Laskim në kassë</span></div>
           <div className="space-y-2.5">
             <div className="grid grid-cols-2 gap-2 mb-2">
               <button type="button" onClick={() => setOrderType('takeaway')} className={`min-h-11 py-2.5 rounded-r-btn border-2 font-bold text-label-m transition-colors ${orderType === 'takeaway' ? 'bg-olive border-olive text-cream' : 'bg-cream text-charcoal border editorial-border hover:border-olive'}`}>Marrje në Lokal</button>

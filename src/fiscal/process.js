@@ -72,9 +72,15 @@ export async function submitInvoice(env, row) {
 }
 
 export async function processOutbox(env, { limit = 10, force = false } = {}) {
+  const startedAt = Date.now();
+  const outOfTime = () => Date.now() - startedAt > 20000;
   const due = await dueOutbox(env.DB, limit, force);
   const results = [];
   for (const row of due) {
+    if (outOfTime()) {
+      console.warn('[fiscal] sweep deadline reached, deferring remainder');
+      break;
+    }
     // Claim first so a second consumer (queue + cron) cannot double-submit.
     if (!(await claimOutbox(env.DB, row.outbox_id))) continue;
     try {
@@ -93,7 +99,7 @@ export async function processOutbox(env, { limit = 10, force = false } = {}) {
 
 /** Cron sweeper: re-enqueue anything the queue may have dropped. */
 export async function sweep(env, { force = false } = {}) {
-  const results = await processOutbox(env, { limit: 25, force });
+  const results = await processOutbox(env, { limit: 20, force });
   if (results.length) console.log('[fiscal] sweep', JSON.stringify(results));
   return results;
 }

@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { api } from '../api';
+import { useCart } from '../context/CartContext';
 
 export function Menu() {
   const [items, setItems] = useState([]);
   const [categories, setCategories] = useState([{ id: 'all', sq: 'Të Gjitha', en: 'All' }]);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [quickFilter, setQuickFilter] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -20,10 +22,22 @@ export function Menu() {
       .catch((err) => { setError(err.message); setLoading(false); });
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
   const lang = localStorage.getItem('yummyLang') === 'en' ? 'en' : 'sq';
   const t = (k) => {
     const d = I18N[lang];
     return d && d[k] ? d[k] : k;
+  };
+  const { updateCart } = useCart();
+
+  const addToCart = (itemId) => {
+    updateCart(itemId, 1);
   };
 
   const formatLeke = (num) => {
@@ -37,9 +51,9 @@ export function Menu() {
     if (activeCategory !== 'all' && item.cat !== activeCategory) return false;
     if (quickFilter === 'popular' && !item.popular) return false;
     if (quickFilter === 'veg' && !item.veg) return false;
-    if (searchQuery) {
+    if (debouncedSearch) {
       const haystack = `${item.name_sq} ${item.name_en} ${item.desc_sq} ${item.desc_en}`.toLowerCase();
-      if (!haystack.includes(searchQuery.toLowerCase())) return false;
+      if (!haystack.includes(debouncedSearch.toLowerCase())) return false;
     }
     return true;
   });
@@ -118,8 +132,8 @@ export function Menu() {
                     </div>
                   )}
                   <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
-                    {item.popular && <span className="text-label-s font-bold text-cream bg-bordeaux/90 px-2 py-0.5 rounded-full shadow-sm inline-flex items-center gap-1">★ <span className="align-middle ml-1">Top</span></span>}
-                    {item.veg && <span className="text-label-s font-bold text-charcoal bg-olive/90 text-cream px-2 py-0.5 rounded-full shadow-sm inline-flex items-center gap-1">🌿 <span className="align-middle ml-1">Veg</span></span>}
+                    {item.popular && <span className="text-label-s font-bold text-cream bg-terracotta/90 px-2 py-0.5 rounded-full shadow-sm inline-flex items-center gap-1">★ <span className="align-middle ml-1">Top</span></span>}
+                    {item.veg && <span className="text-label-s font-bold text-charcoal bg-terracotta/90 text-cream px-2 py-0.5 rounded-full shadow-sm inline-flex items-center gap-1">🌿 <span className="align-middle ml-1">Veg</span></span>}
                   </div>
                 </div>
                 <div className="p-5">
@@ -134,7 +148,7 @@ export function Menu() {
                 {!item.available ? (
                   <span className="text-label-s font-extrabold text-bordeaux">{t('sold_out')}</span>
                 ) : (
-                  <button type="button" className="px-4 py-2 rounded-r-btn bg-bordeaux hover:bg-bordeaux-dark text-cream text-label-m font-bold transition-colors cursor-pointer shadow-sm">
+                  <button type="button" onClick={() => addToCart(item.id)} className="px-4 py-2 rounded-r-btn bg-bordeaux hover:bg-bordeaux-dark text-cream text-label-m font-bold transition-colors cursor-pointer shadow-sm">
                     {t('dish_add')}
                   </button>
                 )}

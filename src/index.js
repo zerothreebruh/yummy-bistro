@@ -224,7 +224,7 @@ async function route(request, env, ctx) {
       '@type': 'Menu',
       name: 'Yummy Bistro — Menuja',
       inLanguage: 'sq-AL',
-      url: 'https://yummybistrotirane.com/menu',
+      url: 'https://www.yummybistrotirane.com/menu',
       hasMenuSection: [...sections].map(([cat, entries]) => ({
         '@type': 'MenuSection',
         name: (CATEGORY_LABELS[cat] && CATEGORY_LABELS[cat].en) || cat,
@@ -392,7 +392,18 @@ async function route(request, env, ctx) {
   }
 
   if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
-  return env.ASSETS.fetch(request);
+  const asset = await env.ASSETS.fetch(request);
+  if (asset.status !== 404) return asset;
+
+  if (method === 'GET' || method === 'HEAD') {
+    const notFoundRequest = new Request(new URL('/404.html', url.origin), request);
+    const notFound = await env.ASSETS.fetch(notFoundRequest);
+    return new Response(method === 'HEAD' ? null : notFound.body, {
+      status: 404,
+      headers: notFound.headers,
+    });
+  }
+  return asset;
 }
 
 export default {

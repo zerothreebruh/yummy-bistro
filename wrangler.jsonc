@@ -2,13 +2,13 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "yummy-bistro",
   "main": "src/index.js",
-  "compatibility_date": "2026-01-01",
+  "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/admin", "/admin/*", "/images/menu/*", "/menu.jsonld"],
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   },
   "d1_databases": [
     {
@@ -31,15 +31,20 @@
       "simple": { "limit": 5, "period": 60 }
     }
   ],
-  "observability": { "enabled": true },
-  "triggers": { "crons": ["*/2 * * * *"] },
-  "vars": {
-    "SITE_ORIGIN": "https://www.yummybistrotirane.com",
-    "MAIL_TO": "yummybistro@yummybistrotirane.com",
-    "MAIL_FROM": "Yummy Bistro <noreply@yummybistrotirane.com>",
-    "FISCAL_ENABLED": "false",
-    "FISCAL_FAKE": "0",
-    "FISCAL_SIGNER": "dev",
-    "FISCAL_ENVIRONMENT": "test"
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
   }
 }
