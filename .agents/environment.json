@@ -1,0 +1,9 @@
+{
+  "install": "npm ci --legacy-peer-deps --no-audit --no-fund && (if [ -f /home/antigravity/upload/.dev.vars ]; then cp /home/antigravity/upload/.dev.vars .dev.vars; elif [ ! -f .dev.vars ] && [ -f .dev.vars.example ]; then cp .dev.vars.example .dev.vars; fi) && npm run db:migrate",
+  "terminals": [
+    {
+      "name": "wrangler-dev",
+      "command": "npm run dev"
+    }
+  ]
+}
