@@ -42,31 +42,10 @@
     "acceptsReservations": "https://yummybistrotirane.com/#reservation"
   }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontSize: {
-        'display-l': ['64px', { lineHeight: '66px', letterSpacing: '-0.6px' }],
-        'display-s': ['42px', { lineHeight: '46px', letterSpacing: '-0.4px' }],
-        'display-m': ['50px', { lineHeight: '54px', letterSpacing: '-0.4px' }],
-        'headline-l': ['34px', { lineHeight: '40px' }],
-        'headline-m': ['28px', { lineHeight: '36px' }],
-        'headline-s': ['24px', { lineHeight: '32px' }],
-        'title-l': ['22px', { lineHeight: '28px' }],
-        'title-m': ['16px', { lineHeight: '24px', letterSpacing: '0.15px' }],
-        'title-s': ['14px', { lineHeight: '20px', letterSpacing: '0.1px' }],
-        'body-l': ['16px', { lineHeight: '24px', letterSpacing: '0.5px' }],
-        'body-m': ['14px', { lineHeight: '20px', letterSpacing: '0.25px' }],
-        'body-s': ['12px', { lineHeight: '16px', letterSpacing: '0.4px' }],
-        'label-l': ['14px', { lineHeight: '20px', letterSpacing: '0.1px' }],
-        'label-m': ['12px', { lineHeight: '16px', letterSpacing: '0.5px' }],
-        'label-s': ['11px', { lineHeight: '16px', letterSpacing: '0.5px' }],
-      },
-      borderRadius: { 'r-btn': '8px', 'r-card': '12px', 'r-panel': '16px', 'r-hero': '28px' }, colors: { cream: { DEFAULT: '#F6F1E7', dark: '#EDE5D5', card: '#FAF7F1' }, bordeaux: { DEFAULT: '#6B2737', dark: '#521C29', light: '#873448' }, olive: { DEFAULT: '#3D4F3D', dark: '#2D3B2D', light: '#526952' }, charcoal: { DEFAULT: '#2C2623', muted: '#5E554F' }, gold: '#B88B4A' }, fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['"Archivo"', 'system-ui', 'sans-serif'] } } } };
-  </script>
   <style>
     body { background-color: #F6F1E7; color: #2C2623; font-family: 'Archivo', sans-serif; overflow-x: hidden; }
     /* Dynamic menu photos (R2 uploads at /images/menu/...) cannot be graded at
@@ -208,11 +187,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div><label for="res-date" class="block text-label-m font-bold text-charcoal mb-2" data-i18n="res_label_date">Data</label><input id="res-date" type="date" required autocomplete="off" class="w-full px-4 py-3 rounded-r-btn bg-cream border editorial-border text-body-m font-semibold text-charcoal focus:outline-none focus:border-bordeaux" /><p id="err-date" class="text-label-m font-semibold text-bordeaux mt-1.5 hidden" role="alert"></p></div>
           <div><label for="res-guests" class="block text-label-m font-bold text-charcoal mb-2" data-i18n="res_label_guests">Persona</label><select id="res-guests" class="w-full px-4 py-3 rounded-r-btn bg-cream border editorial-border text-body-m font-semibold text-charcoal focus:outline-none focus:border-bordeaux"><optgroup label="1–6 persona"><option value="1">1 Person</option><option value="2" selected>2 Persona</option><option value="3">3 Persona</option><option value="4">4 Persona</option><option value="5">5 Persona</option><option value="6">6 Persona</option></optgroup><optgroup label="Grup 8+"><option value="8+">8+ Persona (Grup / Biznes)</option></optgroup></select><p class="text-label-s text-charcoal-muted mt-1" data-i18n="res_guest_hint">Grup 8+? Rezervimi konfirmohet me telefon.</p></div>
-          <div class="sm:col-span-2"><label class="block text-label-m font-bold text-charcoal mb-2" data-i18n="res_label_seating">Preferenca e Ambientit</label><div class="grid grid-cols-2 gap-2.5"><button type="button" onclick="selectSeating('indoor')" id="seat-indoor" aria-pressed="true" class="py-3 px-3 rounded-r-btn border-2 border-bordeaux bg-bordeaux text-cream text-label-m sm:text-body-m font-bold transition-colors cursor-pointer" data-i18n="res_seat_indoor">Salla Business-Casual</button><button type="button" onclick="selectSeating('terrace')" id="seat-terrace" aria-pressed="false" class="py-3 px-3 rounded-r-btn border editorial-border bg-cream text-charcoal text-label-m sm:text-body-m font-semibold hover:border-bordeaux transition-colors cursor-pointer" data-i18n="res_seat_terrace">Verandë (Jashtë)</button></div><input type="hidden" id="res-seating" value="Salla Business-Casual" /></div>
+          <div class="sm:col-span-2"><span id="label-seating" class="block text-label-m font-bold text-charcoal mb-2" data-i18n="res_label_seating">Preferenca e Ambientit</span><div role="group" aria-labelledby="label-seating" class="grid grid-cols-2 gap-2.5"><button type="button" onclick="selectSeating('indoor')" id="seat-indoor" aria-pressed="true" class="py-3 px-3 rounded-r-btn border-2 border-bordeaux bg-bordeaux text-cream text-label-m sm:text-body-m font-bold transition-colors cursor-pointer" data-i18n="res_seat_indoor">Salla Business-Casual</button><button type="button" onclick="selectSeating('terrace')" id="seat-terrace" aria-pressed="false" class="py-3 px-3 rounded-r-btn border editorial-border bg-cream text-charcoal text-label-m sm:text-body-m font-semibold hover:border-bordeaux transition-colors cursor-pointer" data-i18n="res_seat_terrace">Verandë (Jashtë)</button></div><input type="hidden" id="res-seating" value="Salla Business-Casual" /></div>
         </div>
         <div>
-          <label class="block text-label-m font-bold text-charcoal mb-2.5" data-i18n="res_label_time">Orari</label>
-          <div id="time-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div><input type="hidden" id="res-time" value="13:30" /><p id="err-time" role="alert" class="field-error hidden"></p><p id="slot-note" role="status" class="text-label-m text-charcoal-muted mt-2 hidden"></p>
+          <span id="label-time" class="block text-label-m font-bold text-charcoal mb-2.5" data-i18n="res_label_time">Orari</span>
+          <div id="time-slots" role="group" aria-labelledby="label-time" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div><input type="hidden" id="res-time" value="13:30" /><p id="err-time" role="alert" class="field-error hidden"></p><p id="slot-note" role="status" class="text-label-m text-charcoal-muted mt-2 hidden"></p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t editorial-border">
           <div><label for="res-name" class="block text-label-m font-bold text-charcoal mb-2" data-i18n="res_label_name">Emri & Mbiemri</label><input id="res-name" type="text" maxlength="100" required autocomplete="name" placeholder="p.sh. Arben Hoxha" class="w-full px-4 py-3 rounded-r-btn bg-cream border editorial-border text-body-m text-charcoal focus:outline-none focus:border-bordeaux" aria-describedby="err-name" /><p id="err-name" role="alert" class="field-error hidden"></p></div>

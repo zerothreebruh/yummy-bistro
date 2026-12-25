@@ -99,16 +99,16 @@ export function Reserve() {
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-label-m font-bold text-charcoal mb-2">{t('res_label_seating')}</label>
-              <div className="grid grid-cols-2 gap-2.5">
+              <span id="label-seating" className="block text-label-m font-bold text-charcoal mb-2">{t('res_label_seating')}</span>
+              <div role="group" aria-labelledby="label-seating" className="grid grid-cols-2 gap-2.5">
                 <button type="button" onClick={() => setSeating('indoor')} className={`py-3 px-3 rounded-r-btn border-2 ${seating === 'indoor' ? 'border-bordeaux bg-bordeaux text-cream' : 'border editorial-border bg-cream text-charcoal hover:border-bordeadow'}`}>{t('res_seat_indoor')}</button>
                 <button type="button" onClick={() => setSeating('terrace')} className={`py-3 px-3 rounded-r-btn border-2 ${seating === 'terrace' ? 'border-bordeaux bg-bordeaux text-cream' : 'border editorial-border bg-cream text-charcoal hover:border-bordeadow'}`}>{t('res_seat_terrace')}</button>
               </div>
             </div>
           </div>
           <div>
-            <label className="block text-label-m font-bold text-charcoal mb-2.5">{t('res_label_time')}</label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <span id="label-time" className="block text-label-m font-bold text-charcoal mb-2.5">{t('res_label_time')}</span>
+            <div role="group" aria-labelledby="label-time" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {TIME_SLOTS.map((slot) => (
                 <button key={slot.time} type="button" onClick={() => setTime(slot.time)} className={`py-3 rounded-r-btn border editorial-border text-body-m font-semibold text-charcoal ${time === slot.time ? 'bg-bordeaux text-cream border-bordeadow' : 'bg-cream text-charcoal border editorial-border hover:border-bordeadow'}`}>
                   {slot.time}

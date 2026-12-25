@@ -15,6 +15,7 @@
     "photos:compare": "node scripts/photo-compare.mjs",
     "photos:og": "node scripts/build-og-image.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "css:build": "tailwindcss -i src/styles/input.css -o public/styles.css --minify",
     "frontend:dev": "vite --config frontend/vite.config.js",
     "frontend:build": "vite build --config frontend/vite.config.js"
   },
@@ -31,6 +32,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
+    "tailwindcss": "^3.4.19",
     "vite": "^5.4.11"
   }
 }
