@@ -11,7 +11,8 @@ async function send(env, subject, text, html) {
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM || 'Yummy Bistro <noreply@yummybistrotirane.com>', to: [env.MAIL_TO || 'yummybistro@yummybistrotirane.com'], subject: clean(subject), text, html })
+      body: JSON.stringify({ from: env.MAIL_FROM || 'Yummy Bistro <noreply@yummybistrotirane.com>', to: [env.MAIL_TO || 'yummybistro@yummybistrotirane.com'], subject: clean(subject), text, html }),
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) console.error('[mailer] Resend error', res.status, await res.text());
   } catch (err) {
